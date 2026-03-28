@@ -1,0 +1,177 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --color-gold: #E5C158;
+  --color-gold-light: #F4D57A;
+  --color-charcoal: #111111;
+  --color-charcoal-light: #1A1A1A;
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-premium-soft: cubic-bezier(0.25, 0.9, 0.3, 1);
+  --motion-fast: 160ms;
+  --motion-base: 260ms;
+  --motion-slow: 420ms;
+  --header-offset: 104px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+section[id] {
+  scroll-margin-top: var(--header-offset);
+}
+
+/* Custom scrollbar for a premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #050505;
+}
+::-webkit-scrollbar-thumb {
+  background: #1A1A1A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E5C158;
+}
+
+.motion-link {
+  transition-property: color, border-color, opacity, transform, box-shadow, filter;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-premium-soft);
+}
+
+.motion-button {
+  transition-property: background-color, color, border-color, transform, box-shadow, opacity;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--ease-premium);
+}
+
+.motion-button:hover {
+  transform: translateY(-1px);
+}
+
+.motion-button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.motion-card {
+  transition-property: transform, border-color, box-shadow, background-color, opacity, filter;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--ease-premium);
+}
+
+.motion-card:hover {
+  transform: translateY(-5px);
+}
+
+.talent-card {
+  box-shadow: 0 0 0 rgba(229, 193, 88, 0);
+}
+
+.talent-card:hover {
+  box-shadow: 0 18px 32px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(229, 193, 88, 0.2);
+}
+
+.talent-image {
+  transition-property: transform;
+  transition-duration: var(--motion-slow);
+  transition-timing-function: var(--ease-premium);
+}
+
+.talent-card:hover .talent-image {
+  transform: translateY(-2px) scale(1.035);
+}
+
+.motion-partner {
+  transition-property: opacity, transform, filter;
+  transition-duration: var(--motion-base);
+  transition-timing-function: var(--ease-premium-soft);
+}
+
+.motion-partner:hover {
+  transform: translateY(-3px);
+}
+
+.motion-partner img {
+  transition: filter var(--motion-base) var(--ease-premium-soft), transform var(--motion-base) var(--ease-premium-soft);
+}
+
+.motion-partner:hover img {
+  transform: translateY(-1px);
+  filter: grayscale(0) brightness(1.04);
+}
+
+.motion-contact-link {
+  transition-property: transform, color, border-color, box-shadow, opacity;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-premium-soft);
+}
+
+.motion-contact-link:hover {
+  transform: translateY(-1px);
+}
+
+.motion-field {
+  transition-property: border-color, box-shadow, background-color;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--ease-premium-soft);
+}
+
+/* Scroll Reveal Animations */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 560ms var(--ease-premium-soft), transform 560ms var(--ease-premium-soft);
+}
+
+.reveal-on-scroll.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-100 { transition-delay: 60ms; }
+.reveal-delay-200 { transition-delay: 120ms; }
+.reveal-delay-300 { transition-delay: 180ms; }
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .motion-link,
+  .motion-button,
+  .motion-card,
+  .motion-partner,
+  .motion-contact-link,
+  .motion-field,
+  .talent-image {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
