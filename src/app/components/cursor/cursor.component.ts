@@ -1,22 +1,22 @@
-import { Component, OnDestroy, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { Component, signal, OnInit, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
   selector: 'app-cursor',
   standalone: true,
-  imports: [MatIconModule],
+  imports: [CommonModule, MatIconModule],
   template: `
     @if (isBrowser && isFinePointer()) {
-      <div
-        class="fixed top-0 left-0 pointer-events-none z-[9999] flex items-center justify-center"
+      <div 
+        class="fixed top-0 left-0 pointer-events-none z-[9999] transition-transform duration-100 ease-out flex items-center justify-center"
         [style.transform]="'translate3d(' + x() + 'px, ' + y() + 'px, 0) translate(-50%, -50%)'"
       >
-        <mat-icon
-          class="text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-all duration-200 ease-[cubic-bezier(0.25,0.9,0.3,1)] -scale-x-100"
+        <mat-icon 
+          class="text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.8)] transition-colors duration-300 -scale-x-100"
           [class.text-orange-500]="isHovering()"
           [class.drop-shadow-[0_0_16px_rgba(249,115,22,1)]]="isHovering()"
-          [class.scale-110]="isHovering()"
+          [class.animate-pulse]="isHovering()"
           style="font-size: 28px; width: 28px; height: 28px;"
         >
           rocket_launch
@@ -28,93 +28,72 @@ import { MatIconModule } from '@angular/material/icon';
     :host {
       display: block;
     }
-  `],
+  `]
 })
 export class CursorComponent implements OnInit, OnDestroy {
-  readonly x = signal(-100);
-  readonly y = signal(-100);
-  readonly isHovering = signal(false);
-  readonly isFinePointer = signal(false);
+  x = signal(-100);
+  y = signal(-100);
+  isHovering = signal(false);
   isBrowser: boolean;
+  isFinePointer = signal(false);
 
-  private readonly mouseMoveListener: (e: MouseEvent) => void;
-  private readonly mouseOverListener: (e: MouseEvent) => void;
-  private readonly platformId = inject(PLATFORM_ID);
-
-  private animationFrameId: number | null = null;
-  private targetX = -100;
-  private targetY = -100;
-  private currentX = -100;
-  private currentY = -100;
-  private readonly smoothing = 0.2;
+  private mouseMoveListener: (e: MouseEvent) => void;
+  private mouseOverListener: (e: MouseEvent) => void;
+  private platformId = inject(PLATFORM_ID);
 
   constructor() {
     this.isBrowser = isPlatformBrowser(this.platformId);
+    
     this.mouseMoveListener = this.onMouseMove.bind(this);
     this.mouseOverListener = this.onMouseOver.bind(this);
   }
 
-  ngOnInit(): void {
-    if (!this.isBrowser) {
-      return;
-    }
+  ngOnInit() {
+    if (this.isBrowser) {
+      // Check if device has a fine pointer (mouse)
+      const mediaQuery = window.matchMedia('(pointer: fine)');
+      this.isFinePointer.set(mediaQuery.matches);
 
-    const isFinePointer = window.matchMedia('(pointer: fine)').matches;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    this.isFinePointer.set(isFinePointer && !prefersReducedMotion);
-
-    if (this.isFinePointer()) {
-      document.addEventListener('mousemove', this.mouseMoveListener, { passive: true });
-      document.addEventListener('mouseover', this.mouseOverListener, { passive: true });
-      this.animationFrameId = requestAnimationFrame(this.animateCursor);
-
-      document.body.style.cursor = 'none';
-
-      const style = document.createElement('style');
-      style.id = 'custom-cursor-style';
-      style.innerHTML = `
-        * { cursor: none !important; }
-      `;
-      document.head.appendChild(style);
+      if (this.isFinePointer()) {
+        document.addEventListener('mousemove', this.mouseMoveListener, { passive: true });
+        document.addEventListener('mouseover', this.mouseOverListener, { passive: true });
+        
+        // Hide default cursor on body when custom cursor is active
+        document.body.style.cursor = 'none';
+        
+        // Add a style tag to hide cursor on interactive elements
+        const style = document.createElement('style');
+        style.id = 'custom-cursor-style';
+        style.innerHTML = `
+          * { cursor: none !important; }
+        `;
+        document.head.appendChild(style);
+      }
     }
   }
 
-  ngOnDestroy(): void {
+  ngOnDestroy() {
     if (this.isBrowser && this.isFinePointer()) {
       document.removeEventListener('mousemove', this.mouseMoveListener);
       document.removeEventListener('mouseover', this.mouseOverListener);
       document.body.style.cursor = '';
-
+      
       const style = document.getElementById('custom-cursor-style');
       if (style) {
         style.remove();
       }
     }
-
-    if (this.animationFrameId !== null) {
-      cancelAnimationFrame(this.animationFrameId);
-      this.animationFrameId = null;
-    }
   }
 
-  private onMouseMove(event: MouseEvent): void {
-    this.targetX = event.clientX;
-    this.targetY = event.clientY;
+  private onMouseMove(e: MouseEvent) {
+    this.x.set(e.clientX);
+    this.y.set(e.clientY);
   }
 
-  private onMouseOver(event: MouseEvent): void {
-    const target = event.target as HTMLElement;
+  private onMouseOver(e: MouseEvent) {
+    const target = e.target as HTMLElement;
+    // Check if hovering over an interactive element
     const isInteractive = target.closest('a, button, input, textarea, select, [role="button"], .group');
     this.isHovering.set(!!isInteractive);
   }
-
-  private animateCursor = (): void => {
-    this.currentX += (this.targetX - this.currentX) * this.smoothing;
-    this.currentY += (this.targetY - this.currentY) * this.smoothing;
-
-    this.x.set(this.currentX);
-    this.y.set(this.currentY);
-
-    this.animationFrameId = requestAnimationFrame(this.animateCursor);
-  };
 }

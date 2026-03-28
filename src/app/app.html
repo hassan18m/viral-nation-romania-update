@@ -1,33 +1,33 @@
 <!-- Header -->
 <app-cursor></app-cursor>
 <header data-site-header 
-  class="fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b"
+  class="fixed top-0 left-0 w-full z-50 border-b motion-header"
   [class]="isScrolled() ? 'bg-[#050505]/90 backdrop-blur-md border-white/5 py-4' : 'bg-transparent border-transparent py-6'">
   <div class="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">
     <!-- Logo -->
     <a href="#top" aria-label="Viral Nation Romania Home" class="flex items-center gap-2 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm motion-link">
-      <div class="border-2 border-white p-1.5 flex flex-col items-center justify-center leading-none tracking-widest font-display font-bold text-sm group-hover:border-gold transition-colors duration-300">
-        <span class="text-white group-hover:text-gold transition-colors duration-300">{{ headerContent.logo.line1 }}</span>
-        <span class="text-white group-hover:text-gold transition-colors duration-300">{{ headerContent.logo.line2 }}</span>
+      <div class="border-2 border-white p-1.5 flex flex-col items-center justify-center leading-none tracking-widest font-display font-bold text-sm group-hover:border-gold motion-tone">
+        <span class="text-white group-hover:text-gold motion-tone">{{ headerContent.logo.line1 }}</span>
+        <span class="text-white group-hover:text-gold motion-tone">{{ headerContent.logo.line2 }}</span>
       </div>
-      <span class="text-[10px] tracking-[0.2em] uppercase text-white/70 mt-auto mb-1 ml-1 group-hover:text-gold/70 transition-colors duration-300">{{ headerContent.logo.subtitle }}</span>
+      <span class="text-[10px] tracking-[0.2em] uppercase text-white/70 mt-auto mb-1 ml-1 group-hover:text-gold/70 motion-tone">{{ headerContent.logo.subtitle }}</span>
     </a>
 
     <!-- Desktop Nav -->
     <nav class="hidden md:flex items-center gap-8" aria-label="Main Navigation">
       @for (item of headerContent.nav; track item.label) {
-        <a [href]="item.href" class="text-sm font-medium text-white/80 hover:text-gold transition-colors duration-300 ease-out active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm motion-link">{{ item.label }}</a>
+        <a [href]="item.href" class="text-sm font-medium text-white/80 hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm motion-link">{{ item.label }}</a>
       }
     </nav>
 
     <!-- CTA & Mobile Toggle -->
     <div class="flex items-center gap-4">
-      <a href="#contact" class="hidden md:flex items-center gap-2 bg-gold hover:bg-gold-light text-black px-6 py-2.5 rounded-full font-medium text-sm transition-all duration-300 ease-out active:scale-[0.98] hover:shadow-[0_0_20px_rgba(229,193,88,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white motion-button">
+      <a href="#contact" class="hidden md:flex items-center gap-2 bg-gold hover:bg-gold-light text-black px-6 py-2.5 rounded-full font-medium text-sm hover:shadow-[0_0_20px_rgba(229,193,88,0.3)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white motion-button">
         <span>{{ headerContent.contactButton }}</span>
         <mat-icon class="text-[18px] w-[18px] h-[18px]">arrow_forward</mat-icon>
       </a>
       
-      <button (click)="toggleMobileMenu()" aria-label="Toggle mobile menu" [attr.aria-expanded]="isMobileMenuOpen()" class="md:hidden text-white p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md">
+      <button (click)="toggleMobileMenu()" aria-label="Toggle mobile menu" [attr.aria-expanded]="isMobileMenuOpen()" class="md:hidden text-white p-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-md motion-button">
         <mat-icon>{{ isMobileMenuOpen() ? 'close' : 'menu' }}</mat-icon>
       </button>
     </div>
@@ -37,9 +37,9 @@
   @if (isMobileMenuOpen()) {
     <div class="md:hidden absolute top-full left-0 w-full bg-[#050505] border-b border-white/10 py-4 px-6 flex flex-col gap-4 shadow-2xl">
       @for (item of headerContent.nav; track item.label) {
-        <a [href]="item.href" (click)="toggleMobileMenu()" class="text-lg font-medium text-white/90 hover:text-gold transition-colors duration-300 ease-out active:scale-[0.98] motion-link">{{ item.label }}</a>
+        <a [href]="item.href" (click)="toggleMobileMenu()" class="text-lg font-medium text-white/90 hover:text-gold motion-link">{{ item.label }}</a>
       }
-      <a href="#contact" (click)="toggleMobileMenu()" class="flex items-center justify-center gap-2 bg-gold text-black px-6 py-3 rounded-full font-medium mt-4 transition-all duration-300 ease-out active:scale-[0.98] motion-button">
+      <a href="#contact" (click)="toggleMobileMenu()" class="flex items-center justify-center gap-2 bg-gold text-black px-6 py-3 rounded-full font-medium mt-4 motion-button">
         <span>{{ headerContent.contactButton }}</span>
         <mat-icon class="text-[20px] w-[20px] h-[20px]">arrow_forward</mat-icon>
       </a>
@@ -81,11 +81,11 @@
         </ul>
         
         <div class="flex flex-wrap items-center gap-4">
-          <a href="#contact" class="group flex items-center gap-2 bg-gold hover:bg-gold-light text-black px-8 py-4 rounded-full font-medium transition-all duration-300 ease-out active:scale-[0.98] hover:shadow-[0_0_30px_rgba(229,193,88,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] motion-button">
+          <a href="#contact" class="group flex items-center gap-2 bg-gold hover:bg-gold-light text-black px-8 py-4 rounded-full font-medium hover:shadow-[0_0_30px_rgba(229,193,88,0.4)] focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] motion-button">
             <span>Start Your Journey</span>
-            <mat-icon class="transition-colors duration-300 group-hover:text-orange-500 group-hover:animate-pulse">rocket_launch</mat-icon>
+            <mat-icon class="motion-tone">rocket_launch</mat-icon>
           </a>
-          <a href="#services" class="flex items-center gap-2 px-8 py-4 rounded-full font-medium text-white hover:text-gold transition-colors duration-300 ease-out active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] motion-link">
+          <a href="#services" class="flex items-center gap-2 px-8 py-4 rounded-full font-medium text-white hover:text-gold focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] motion-link">
             <span>Explore Services</span>
             <mat-icon>arrow_downward</mat-icon>
           </a>
@@ -95,7 +95,7 @@
       <div class="relative hidden lg:block">
         <div class="absolute inset-0 bg-gradient-to-tr from-gold/20 to-transparent rounded-[2rem] transform rotate-3 scale-105 blur-xl"></div>
         <div class="relative rounded-[2rem] overflow-hidden border border-white/10 aspect-[4/5] bg-charcoal">
-          <img src="https://picsum.photos/seed/agencyhero/800/1000" alt="Viral Nation Talents" class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]" referrerpolicy="no-referrer" />
+          <img src="https://picsum.photos/seed/agencyhero/800/1000" alt="Viral Nation Talents" class="w-full h-full object-cover opacity-80 mix-blend-luminosity hover:mix-blend-normal hover:scale-[1.03] motion-media" referrerpolicy="no-referrer" />
           <div class="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-transparent"></div>
         </div>
         
@@ -124,15 +124,15 @@
       <div class="grid lg:grid-cols-2 gap-8">
         
         <!-- TikTok Live -->
-        <div class="group bg-[#050505] rounded-3xl p-8 md:p-12 border border-gold/20 hover:border-gold/40 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(229,193,88,0.05)] flex flex-col justify-center relative overflow-hidden reveal-on-scroll motion-card">
-          <div class="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full blur-[80px] group-hover:bg-gold/10 transition-colors duration-500"></div>
+        <div class="group bg-[#050505] rounded-3xl p-8 md:p-12 border border-gold/20 hover:border-gold/40 flex flex-col justify-center relative overflow-hidden reveal-on-scroll motion-card">
+          <div class="absolute top-0 right-0 w-64 h-64 bg-gold/5 rounded-full blur-[80px] group-hover:bg-gold/10 motion-tone"></div>
           <div class="relative z-10">
-            <div class="w-16 h-16 rounded-2xl bg-charcoal border border-white/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500">
+            <div class="w-16 h-16 rounded-2xl bg-charcoal border border-white/10 flex items-center justify-center mb-8 motion-card-icon">
               <mat-icon class="text-gold text-3xl w-8 h-8">videocam</mat-icon>
             </div>
             <h3 class="text-3xl md:text-4xl font-display font-semibold mb-4">{{ servicesContent.tiktokLive.title }}</h3>
             <p class="text-white/60 mb-8 text-lg">{{ servicesContent.tiktokLive.description }}</p>
-            <a href="mailto:{{ servicesContent.tiktokLive.email }}" class="inline-flex items-center gap-2 text-gold font-medium hover:text-gold-light transition-colors duration-300 ease-out active:scale-[0.98]">
+            <a href="mailto:{{ servicesContent.tiktokLive.email }}" class="inline-flex items-center gap-2 text-gold font-medium hover:text-gold-light motion-link">
               <span>{{ servicesContent.tiktokLive.email }}</span>
               <mat-icon class="text-sm w-4 h-4">arrow_forward</mat-icon>
             </a>
@@ -140,9 +140,9 @@
         </div>
 
         <!-- Talent Management -->
-        <div class="group bg-[#050505] rounded-3xl p-8 md:p-12 border border-gold/20 hover:border-gold/40 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(229,193,88,0.05)] flex flex-col relative overflow-hidden reveal-on-scroll reveal-delay-100 motion-card">
+        <div class="group bg-[#050505] rounded-3xl p-8 md:p-12 border border-gold/20 hover:border-gold/40 flex flex-col relative overflow-hidden reveal-on-scroll reveal-delay-100 motion-card">
           <div class="relative z-10">
-            <div class="w-16 h-16 rounded-2xl bg-charcoal border border-white/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500">
+            <div class="w-16 h-16 rounded-2xl bg-charcoal border border-white/10 flex items-center justify-center mb-8 motion-card-icon">
               <mat-icon class="text-gold text-3xl w-8 h-8">star</mat-icon>
             </div>
             <h3 class="text-2xl font-display font-semibold mb-6">{{ servicesContent.talentManagement.title }}</h3>
@@ -161,10 +161,10 @@
         </div>
 
         <!-- Brand Campaigns -->
-        <div class="lg:col-span-2 group bg-[#050505] rounded-3xl p-8 md:p-12 border border-gold/20 hover:border-gold/40 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(229,193,88,0.05)] grid md:grid-cols-2 gap-12 items-center relative overflow-hidden reveal-on-scroll reveal-delay-200 motion-card">
-          <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-[100px] group-hover:bg-gold/10 transition-colors duration-500"></div>
+        <div class="lg:col-span-2 group bg-[#050505] rounded-3xl p-8 md:p-12 border border-gold/20 hover:border-gold/40 grid md:grid-cols-2 gap-12 items-center relative overflow-hidden reveal-on-scroll reveal-delay-200 motion-card">
+          <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-[100px] group-hover:bg-gold/10 motion-tone"></div>
           <div class="relative z-10">
-            <div class="w-16 h-16 rounded-2xl bg-charcoal border border-white/10 flex items-center justify-center mb-8 group-hover:scale-110 transition-transform duration-500">
+            <div class="w-16 h-16 rounded-2xl bg-charcoal border border-white/10 flex items-center justify-center mb-8 motion-card-icon">
               <mat-icon class="text-gold text-3xl w-8 h-8">campaign</mat-icon>
             </div>
             <h3 class="text-2xl md:text-3xl font-display font-semibold mb-6">{{ servicesContent.influencerMarketing.title }}</h3>
@@ -179,7 +179,7 @@
             </ul>
           </div>
           <div class="relative h-64 md:h-full min-h-[300px] rounded-2xl overflow-hidden border border-white/10">
-            <img src="https://picsum.photos/seed/campaigns/800/600" alt="Brand Campaigns" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" referrerpolicy="no-referrer" />
+            <img src="https://picsum.photos/seed/campaigns/800/600" alt="Brand Campaigns" class="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-100 group-hover:scale-105 motion-media" referrerpolicy="no-referrer" />
           </div>
         </div>
 
@@ -195,7 +195,7 @@
           <h2 class="text-3xl md:text-5xl font-display font-semibold mb-4">{{ talentsContent.title }}</h2>
           <p class="text-white/60 max-w-xl text-lg">{{ talentsContent.subtitle }}</p>
         </div>
-        <a href="#contact" class="inline-flex items-center gap-2 text-gold font-medium hover:text-white transition-colors duration-300 ease-out active:scale-[0.98] border-b border-gold pb-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505] rounded-sm motion-link">
+        <a href="#contact" class="inline-flex items-center gap-2 text-gold font-medium hover:text-white border-b border-gold pb-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-4 focus-visible:ring-offset-[#050505] rounded-sm motion-link">
           <span>{{ talentsContent.buttonText }}</span>
           <mat-icon class="text-[18px] w-[18px] h-[18px]">arrow_forward</mat-icon>
         </a>
@@ -203,20 +203,20 @@
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
         @for (talent of talents; track talent.name) {
-          <div class="group relative bg-charcoal rounded-3xl overflow-hidden border border-white/5 hover:border-gold/30 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_15px_30px_rgba(229,193,88,0.08)] reveal-on-scroll motion-card talent-card">
+          <div class="group relative bg-charcoal rounded-3xl overflow-hidden border border-white/5 hover:border-gold/30 reveal-on-scroll motion-card talent-card">
             <!-- Image Container -->
             <div class="aspect-[4/5] relative overflow-hidden bg-[#0a0a0a]">
-              <img [src]="talent.image" [alt]="talent.name" class="w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] talent-image" referrerpolicy="no-referrer" />
-              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent opacity-90 group-hover:opacity-70 transition-opacity duration-500"></div>
+              <img [src]="talent.image" [alt]="talent.name" class="w-full h-full object-cover talent-image" referrerpolicy="no-referrer" />
+              <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-charcoal/20 to-transparent opacity-90 group-hover:opacity-70 motion-overlay"></div>
             </div>
             
             <!-- Content -->
-            <div class="absolute bottom-0 left-0 w-full p-8 flex flex-col items-center text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 ease-out">
+            <div class="absolute bottom-0 left-0 w-full p-8 flex flex-col items-center text-center transform translate-y-4 group-hover:translate-y-0 motion-card-content">
               <h3 class="text-2xl font-display font-semibold text-white mb-2 tracking-wide">{{ talent.name }}</h3>
-              <div class="h-[1px] w-12 bg-gold/50 mb-3 group-hover:w-24 transition-all duration-500 ease-out group-hover:bg-gold group-hover:shadow-[0_0_10px_rgba(229,193,88,0.8)]"></div>
+              <div class="h-[1px] w-12 bg-gold/50 mb-3 group-hover:w-24 group-hover:bg-gold group-hover:shadow-[0_0_10px_rgba(229,193,88,0.8)] motion-card-accent"></div>
               <p class="text-xs text-white/60 uppercase tracking-widest font-medium mb-4">{{ talent.niche }}</p>
               
-              <button class="opacity-0 group-hover:opacity-100 transition-opacity duration-500 ease-out flex items-center gap-2 text-gold text-sm font-medium active:scale-[0.98] motion-link">
+              <button class="opacity-0 group-hover:opacity-100 flex items-center gap-2 text-gold text-sm font-medium motion-link motion-card-cta">
                 <span>View Profile</span>
                 <mat-icon class="text-[16px] w-[16px] h-[16px]">visibility</mat-icon>
               </button>
@@ -252,8 +252,8 @@
         <div class="lg:col-span-7 grid sm:grid-cols-2 gap-6 reveal-on-scroll reveal-delay-100">
           
           <!-- Card 1 -->
-          <div class="bg-[#050505] p-8 rounded-3xl border border-white/10 hover:border-gold/30 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(229,193,88,0.05)] sm:col-span-2">
-            <div class="w-12 h-12 rounded-full bg-charcoal flex items-center justify-center mb-6 border border-white/5">
+          <div class="bg-[#050505] p-8 rounded-3xl border border-white/10 hover:border-gold/30 sm:col-span-2 motion-card">
+            <div class="w-12 h-12 rounded-full bg-charcoal flex items-center justify-center mb-6 border border-white/5 motion-card-icon">
               <mat-icon class="text-gold">handshake</mat-icon>
             </div>
             <h4 class="text-xl font-display font-semibold mb-4">We:</h4>
@@ -268,8 +268,8 @@
           </div>
 
           <!-- Card 2 -->
-          <div class="bg-[#050505] p-8 rounded-3xl border border-white/10 hover:border-gold/30 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(229,193,88,0.05)]">
-            <div class="w-12 h-12 rounded-full bg-charcoal flex items-center justify-center mb-6 border border-white/5">
+          <div class="bg-[#050505] p-8 rounded-3xl border border-white/10 hover:border-gold/30 motion-card">
+            <div class="w-12 h-12 rounded-full bg-charcoal flex items-center justify-center mb-6 border border-white/5 motion-card-icon">
               <mat-icon class="text-gold">emoji_events</mat-icon>
             </div>
             <p class="text-sm text-white/60 leading-relaxed">
@@ -278,8 +278,8 @@
           </div>
 
           <!-- Card 3 -->
-          <div class="bg-[#050505] p-8 rounded-3xl border border-white/10 hover:border-gold/30 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(229,193,88,0.05)]">
-            <div class="w-12 h-12 rounded-full bg-charcoal flex items-center justify-center mb-6 border border-white/5">
+          <div class="bg-[#050505] p-8 rounded-3xl border border-white/10 hover:border-gold/30 motion-card">
+            <div class="w-12 h-12 rounded-full bg-charcoal flex items-center justify-center mb-6 border border-white/5 motion-card-icon">
               <mat-icon class="text-gold">campaign</mat-icon>
             </div>
             <p class="text-sm text-white/60 leading-relaxed">
@@ -288,8 +288,8 @@
           </div>
 
           <!-- Card 4 -->
-          <div class="bg-[#050505] p-8 rounded-3xl border border-white/10 hover:border-gold/30 transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_10px_30px_rgba(229,193,88,0.05)] sm:col-span-2">
-            <div class="w-12 h-12 rounded-full bg-charcoal flex items-center justify-center mb-6 border border-white/5">
+          <div class="bg-[#050505] p-8 rounded-3xl border border-white/10 hover:border-gold/30 sm:col-span-2 motion-card">
+            <div class="w-12 h-12 rounded-full bg-charcoal flex items-center justify-center mb-6 border border-white/5 motion-card-icon">
               <mat-icon class="text-gold">public</mat-icon>
             </div>
             <p class="text-sm text-white/60 leading-relaxed mb-4">
@@ -314,8 +314,8 @@
       <div class="bg-charcoal border border-white/10 rounded-[2rem] md:rounded-[2.5rem] p-6 sm:p-8 md:p-16">
         <div class="flex flex-wrap justify-center items-center gap-x-6 gap-y-8 sm:gap-x-8 sm:gap-y-12 md:gap-x-12 md:gap-y-16">
           @for (partner of partners; track partner.name) {
-            <div class="opacity-40 hover:opacity-100 transition-all duration-500 ease-out w-24 sm:w-32 md:w-40 h-16 sm:h-20 flex items-center justify-center hover:-translate-y-1 motion-partner">
-              <img [src]="partner.logoUrl" [alt]="partner.name + ' Logo'" class="max-w-full max-h-full object-contain filter grayscale hover:grayscale-0 transition-all duration-500 drop-shadow-md" referrerpolicy="no-referrer">
+          <div class="opacity-40 hover:opacity-100 w-24 sm:w-32 md:w-40 h-16 sm:h-20 flex items-center justify-center motion-partner">
+              <img [src]="partner.logoUrl" [alt]="partner.name + ' Logo'" class="max-w-full max-h-full object-contain drop-shadow-md" referrerpolicy="no-referrer">
             </div>
           }
         </div>
@@ -334,33 +334,33 @@
           <p class="text-white/60 text-lg mb-12 max-w-md">{{ contactContent.subtitle }}</p>
           
           <div class="space-y-8">
-            <a href="tel:{{ contactContent.phone }}" class="flex items-start gap-4 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl p-2 -m-2 transition-all duration-300 ease-out active:scale-[0.98] motion-contact-link">
-              <div class="w-12 h-12 rounded-full bg-black border border-white/10 flex items-center justify-center group-hover:border-gold/50 transition-colors duration-300 ease-out shrink-0">
+            <a href="tel:{{ contactContent.phone }}" class="flex items-start gap-4 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl p-2 -m-2 motion-contact-link">
+              <div class="w-12 h-12 rounded-full bg-black border border-white/10 flex items-center justify-center group-hover:border-gold/50 shrink-0 motion-contact-icon">
                 <mat-icon class="text-gold">phone</mat-icon>
               </div>
               <div>
                 <p class="text-white/40 text-sm uppercase tracking-wider mb-1">Phone</p>
-                <p class="text-xl font-display group-hover:text-gold transition-colors duration-300 ease-out">{{ contactContent.phone }}</p>
+                <p class="text-xl font-display group-hover:text-gold motion-tone">{{ contactContent.phone }}</p>
               </div>
             </a>
             
-            <a href="mailto:{{ contactContent.email }}" class="flex items-start gap-4 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl p-2 -m-2 transition-all duration-300 ease-out active:scale-[0.98] motion-contact-link">
-              <div class="w-12 h-12 rounded-full bg-black border border-white/10 flex items-center justify-center group-hover:border-gold/50 transition-colors duration-300 ease-out shrink-0">
+            <a href="mailto:{{ contactContent.email }}" class="flex items-start gap-4 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl p-2 -m-2 motion-contact-link">
+              <div class="w-12 h-12 rounded-full bg-black border border-white/10 flex items-center justify-center group-hover:border-gold/50 shrink-0 motion-contact-icon">
                 <mat-icon class="text-gold">email</mat-icon>
               </div>
               <div>
                 <p class="text-white/40 text-sm uppercase tracking-wider mb-1">Email</p>
-                <p class="text-xl font-display group-hover:text-gold transition-colors duration-300 ease-out">{{ contactContent.email }}</p>
+                <p class="text-xl font-display group-hover:text-gold motion-tone">{{ contactContent.email }}</p>
               </div>
             </a>
             
-            <a [href]="contactContent.mapUrl" target="_blank" rel="noopener noreferrer" class="flex items-start gap-4 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl p-2 -m-2 transition-all duration-300 ease-out active:scale-[0.98] motion-contact-link">
-              <div class="w-12 h-12 rounded-full bg-black border border-white/10 flex items-center justify-center group-hover:border-gold/50 transition-colors duration-300 ease-out shrink-0">
+            <a [href]="contactContent.mapUrl" target="_blank" rel="noopener noreferrer" class="flex items-start gap-4 group focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-xl p-2 -m-2 motion-contact-link">
+              <div class="w-12 h-12 rounded-full bg-black border border-white/10 flex items-center justify-center group-hover:border-gold/50 shrink-0 motion-contact-icon">
                 <mat-icon class="text-gold">location_on</mat-icon>
               </div>
               <div>
                 <p class="text-white/40 text-sm uppercase tracking-wider mb-1">Address</p>
-                <p class="text-xl font-display group-hover:text-gold transition-colors duration-300 ease-out leading-relaxed">{{ contactContent.address }}</p>
+                <p class="text-xl font-display group-hover:text-gold leading-relaxed motion-tone">{{ contactContent.address }}</p>
               </div>
             </a>
           </div>
@@ -372,7 +372,7 @@
           <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-6">
             <div>
               <label for="name" class="block text-sm font-medium text-white/60 mb-2">{{ contactContent.form.nameLabel }}</label>
-              <input type="text" id="name" formControlName="name" class="w-full bg-charcoal border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors motion-field" [class.border-red-500]="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">
+              <input type="text" id="name" formControlName="name" class="w-full bg-charcoal border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold motion-field" [class.border-red-500]="contactForm.get('name')?.invalid && contactForm.get('name')?.touched">
               @if (contactForm.get('name')?.invalid && contactForm.get('name')?.touched) {
                 <p class="text-red-500 text-xs mt-1">Name is required</p>
               }
@@ -380,7 +380,7 @@
             
             <div>
               <label for="email" class="block text-sm font-medium text-white/60 mb-2">{{ contactContent.form.emailLabel }}</label>
-              <input type="email" id="email" formControlName="email" class="w-full bg-charcoal border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors motion-field" [class.border-red-500]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
+              <input type="email" id="email" formControlName="email" class="w-full bg-charcoal border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold motion-field" [class.border-red-500]="contactForm.get('email')?.invalid && contactForm.get('email')?.touched">
               @if (contactForm.get('email')?.invalid && contactForm.get('email')?.touched) {
                 <p class="text-red-500 text-xs mt-1">Valid email is required</p>
               }
@@ -388,7 +388,7 @@
             
             <div>
               <label for="subject" class="block text-sm font-medium text-white/60 mb-2">{{ contactContent.form.subjectLabel }}</label>
-              <input type="text" id="subject" formControlName="subject" class="w-full bg-charcoal border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors motion-field" [class.border-red-500]="contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched">
+              <input type="text" id="subject" formControlName="subject" class="w-full bg-charcoal border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold motion-field" [class.border-red-500]="contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched">
               @if (contactForm.get('subject')?.invalid && contactForm.get('subject')?.touched) {
                 <p class="text-red-500 text-xs mt-1">Subject is required</p>
               }
@@ -396,13 +396,13 @@
             
             <div>
               <label for="message" class="block text-sm font-medium text-white/60 mb-2">{{ contactContent.form.messageLabel }}</label>
-              <textarea id="message" formControlName="message" rows="5" placeholder="Write your message..." class="w-full bg-charcoal border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold transition-colors resize-none motion-field" [class.border-red-500]="contactForm.get('message')?.invalid && contactForm.get('message')?.touched"></textarea>
+              <textarea id="message" formControlName="message" rows="5" placeholder="Write your message..." class="w-full bg-charcoal border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:border-gold focus:ring-1 focus:ring-gold resize-none motion-field" [class.border-red-500]="contactForm.get('message')?.invalid && contactForm.get('message')?.touched"></textarea>
               @if (contactForm.get('message')?.invalid && contactForm.get('message')?.touched) {
                 <p class="text-red-500 text-xs mt-1">Message is required</p>
               }
             </div>
             
-            <button type="submit" [disabled]="isSubmitting()" class="w-full bg-gold text-black font-medium py-4 rounded-xl hover:bg-white transition-all duration-300 ease-out active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 motion-button">
+            <button type="submit" [disabled]="isSubmitting()" class="w-full bg-gold text-black font-medium py-4 rounded-xl hover:bg-white flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 motion-button">
               @if (isSubmitting()) {
                 <mat-icon class="animate-spin text-[20px] w-[20px] h-[20px]">refresh</mat-icon>
                 <span>{{ contactContent.form.sendingButton }}</span>
@@ -432,7 +432,7 @@
     <div class="max-w-4xl mx-auto px-6 text-center relative z-10 reveal-on-scroll">
       <h2 class="text-4xl md:text-6xl font-display font-bold text-black mb-8 tracking-tight">{{ ctaContent.title }}</h2>
       <p class="text-black/80 text-xl mb-10 max-w-2xl mx-auto">{{ ctaContent.description }}</p>
-      <a href="#contact" class="inline-flex items-center gap-2 bg-black text-white px-10 py-5 rounded-full font-medium text-lg hover:bg-charcoal transition-all duration-300 ease-out active:scale-[0.98] shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-gold motion-button">
+      <a href="#contact" class="inline-flex items-center gap-2 bg-black text-white px-10 py-5 rounded-full font-medium text-lg hover:bg-charcoal shadow-2xl focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-4 focus-visible:ring-offset-gold motion-button">
         <span>{{ ctaContent.buttonText }}</span>
         <mat-icon>arrow_forward</mat-icon>
       </a>
@@ -459,7 +459,7 @@
         </p>
         <div class="flex items-center gap-4">
           @for (socialLink of footerContent.socialLinks; track socialLink.href) {
-            <a [href]="socialLink.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="socialLink.ariaLabel" class="w-10 h-10 rounded-full bg-charcoal border border-white/10 flex items-center justify-center text-white/70 hover:text-gold hover:border-gold/50 transition-all duration-300 ease-out active:scale-[0.98] focus:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-button">
+            <a [href]="socialLink.href" target="_blank" rel="noopener noreferrer" [attr.aria-label]="socialLink.ariaLabel" class="w-10 h-10 rounded-full bg-charcoal border border-white/10 flex items-center justify-center text-white/70 hover:text-gold hover:border-gold/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold motion-button">
               <span class="font-display font-bold">{{ socialLink.label }}</span>
             </a>
           }
@@ -471,7 +471,7 @@
         <h4 class="text-white font-display font-semibold mb-6 uppercase tracking-wider text-sm">{{ footerContent.navigationTitle }}</h4>
         <ul class="flex flex-col gap-4">
           @for (item of footerContent.navigationLinks; track item.label) {
-            <li><a [href]="item.href" class="text-white/60 hover:text-gold transition-colors duration-300 ease-out text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm motion-link">{{ item.label }}</a></li>
+            <li><a [href]="item.href" class="text-white/60 hover:text-gold text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm motion-link">{{ item.label }}</a></li>
           }
         </ul>
       </div>
@@ -491,15 +491,15 @@
         <h4 class="text-white font-display font-semibold mb-6 uppercase tracking-wider text-sm">{{ footerContent.contactTitle }}</h4>
         <ul class="flex flex-col gap-4">
           <li>
-            <a href="tel:{{ contactContent.phone }}" class="group flex items-center gap-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm transition-all duration-300 ease-out active:scale-[0.98] motion-link">
-              <mat-icon class="text-gold/70 group-hover:text-gold text-[18px] w-[18px] h-[18px] transition-colors duration-300 ease-out">phone</mat-icon>
-              <span class="text-white/60 group-hover:text-white transition-colors duration-300 ease-out">{{ contactContent.phone }}</span>
+            <a href="tel:{{ contactContent.phone }}" class="group flex items-center gap-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm motion-link">
+              <mat-icon class="text-gold/70 group-hover:text-gold text-[18px] w-[18px] h-[18px] motion-tone">phone</mat-icon>
+              <span class="text-white/60 group-hover:text-white motion-tone">{{ contactContent.phone }}</span>
             </a>
           </li>
           <li>
-            <a href="mailto:{{ contactContent.email }}" class="group flex items-center gap-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm transition-all duration-300 ease-out active:scale-[0.98] motion-link">
-              <mat-icon class="text-gold/70 group-hover:text-gold text-[18px] w-[18px] h-[18px] transition-colors duration-300 ease-out">email</mat-icon>
-              <span class="text-white/60 group-hover:text-white transition-colors duration-300 ease-out">{{ contactContent.email }}</span>
+            <a href="mailto:{{ contactContent.email }}" class="group flex items-center gap-3 text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm motion-link">
+              <mat-icon class="text-gold/70 group-hover:text-gold text-[18px] w-[18px] h-[18px] motion-tone">email</mat-icon>
+              <span class="text-white/60 group-hover:text-white motion-tone">{{ contactContent.email }}</span>
             </a>
           </li>
           <li class="flex items-start gap-3 text-sm mt-2">
@@ -517,7 +517,7 @@
       </p>
       <div class="flex flex-wrap justify-center items-center gap-4 md:gap-6">
         @for (link of footerContent.legalLinks; track link.href) {
-          <a [href]="link.href" target="_blank" class="text-white/40 hover:text-white text-xs transition-colors duration-300 ease-out text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm motion-link">{{ link.label }}</a>
+          <a [href]="link.href" target="_blank" class="text-white/40 hover:text-white text-xs text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-gold rounded-sm motion-link">{{ link.label }}</a>
         }
       </div>
     </div>
